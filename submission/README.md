@@ -3,7 +3,7 @@
 ![Page42 — Find the missing payment](assets/open-graph.png)
 
 **English application draft · 26 December 2026**  
-Local materials only. Eligibility, registration, public links and submission remain unconfirmed.
+Private repository draft. Eligibility, registration, public links and submission remain unconfirmed.
 
 [Reproduction guide](../docs/HACKATHON.md) · [Live scan results](observation.json) · [Assets](#media) · [Release checks](#repository-checklist)
 
@@ -76,6 +76,8 @@ The [preserved Bridge draft](BUILD-YOUR-BRIDGE.original.md) is historical. Its e
 
 ## Working features and blockchain evidence
 
+Run `npm run orbit` to reproduce the recorded check offline. The [capture and replay guide](../docs/LIVE-VERIFICATION.md) explains how to repeat it with a new window and your own export.
+
 The [26 December 2026 observation](observation.json) records a ten-ledger comparison over `[6456930, 6456940)`. Page42 scanned 445 transactions. The RPC reference and Horizon candidate matched on 18 payments. Removing one transaction locally yielded 17 matches and one missing payment. A separate file-mode check using the original 18 Horizon rows as a JSON export passed. It exercises the import path with the same data source.
 
 [Public transaction at ledger 6456931](https://horizon-testnet.stellar.org/transactions/3c0fa10adee118d81a6ff32dfebf158ace2f08c3504437a4f74066770d22cc7d) · [Recorded steps and source links](../docs/HACKATHON.md)
@@ -107,7 +109,7 @@ For a live walkthrough, open **Live** and select a retained window with payments
 ## Future roadmap
 
 1. Test with maintainers' own Testnet exports and document where field mapping fails.
-2. Package retained window evidence for offline rechecks after providers prune data.
+2. Test automatic splitting of dense ledger ranges and verify that no payment is lost at a boundary.
 3. Evaluate an additional independently operated data source and add coverage for path payments only after specifying their distinct semantics.
 
 ## Copy by character count

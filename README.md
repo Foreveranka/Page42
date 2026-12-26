@@ -1,90 +1,84 @@
-[Watch the 90-second demo](demo/DEMO.mp4) · [English subtitles](demo/SUBTITLES.srt) · [Before Full Orbit](BEFORE-HACKATHON.md)
+![Page42 — Check payment exports against Stellar ledgers](submission/assets/readme-cover.png)
 
-# Page42 · Stellar payment regression tests
+# Page42
 
-**Did your reader record every payment?** Check your export against a continuous Stellar Testnet ledger window, isolate missing operations and reproduce the failure offline. For engineers migrating payment ingestion or changing a reader. No keys, sign-in or wallet required.
+**Find the payment your export missed.** Page42 checks a Stellar Testnet payment reader against the ledger, identifies the exact operations that differ and saves the evidence for offline regression tests.
 
-## How to run
+[Watch the 90-second demo](demo/DEMO.mp4) · [Subtitles](demo/SUBTITLES.srt) · [Run a live check](docs/LIVE-VERIFICATION.md) · [Connect a reader](docs/PROCESSOR-INTEGRATION.md) · [CI workflow](docs/CI-INTEGRATION.md)
 
-Use Node 24+ with npm. No environment variables required. Tested locally with Node 25.6.
+**Stellar Hacks · Full Orbit** — The [live verification and replay work](HACKATHON-CONTRIBUTIONS.md) builds on a [pre-existing offline verifier](BEFORE-HACKATHON.md).
+
+## Reproduce a missing payment
+
+Requires Node.js 24+ and npm. No wallet, API keys or environment variables are needed. Run these commands from the project directory.
 
 ```sh
 npm ci --ignore-scripts
 npm run orbit
 ```
 
-The offline demo replays a [recorded Testnet comparison](docs/STELLAR-EVIDENCE.md). Expect **18/18 → 17/18** after a controlled local omission. It exits successfully only when the clean and deliberately broken checks behave as expected. Use `npm run live` for a fresh, read-only scan. Use `npm run dev` to open the web interface and choose **Live → Verify on Testnet → Simulate missing transaction**. RPC history expires. A failed fetch cannot produce PASS.
+The demo replays a [recorded Testnet window](docs/STELLAR-EVIDENCE.md) of 445 transactions across ten ledgers. It runs offline after installation.
 
-[Full Orbit changes](HACKATHON-CONTRIBUTIONS.md) · [Live guide](docs/LIVE-VERIFICATION.md) · [CLI](docs/CLI.md) · [SDK](docs/SDK.md) · [CI](docs/CI-INTEGRATION.md) · [Limits](docs/LIMITATIONS.md)
+| Step | Matched payments | Verdict |
+| --- | ---: | --- |
+| Compare the RPC reference with Horizon | 18 of 18 | **PASS** |
+| Remove one transaction from a local copy | 17 of 18 | **FAIL** |
+| Restore the captured rows | 18 of 18 | **PASS** |
 
-![Live Testnet result](docs/screens/Live1440.png)
+The missing transaction and missing payment alerts point to the same omission in ledger **6,456,931**, operation **0**. The payment succeeded on Testnet. Only the local copy changed. The demo command succeeds when all three checks behave as expected.
 
-## Offline Playground
+![Page42 identifying the missing operation in a local copy of a Testnet export](submission/screenshots/live-omission.png)
 
-A payment disappears. Another one for the same amount gets recorded twice. The count and asset totals still match. Page42 identifies the missing and repeated operations by outer transaction hash and operation index.
+## Check your own reader
 
-## Start here
+Run `npm run dev` and open the URL printed by Vite.
 
-Use Node 24 or newer with npm. This workspace was tested on macOS with Node 25.6.0.
+1. Choose **Live → Verify on Testnet**. Page42 reads 1–30 recent ledgers. The end ledger is exclusive.
+2. Export the same interval from your own reader as [JSON or CSV](docs/PAYMENT-SCHEMA.md). Match the selected account, asset and transaction filters. Live accepts files up to 2 MB.
+3. Select **Compare file**. Inspect each discrepancy by outer transaction hash and zero-based operation index. Check the ledger, sender, recipient, asset and amount before changing the reader.
+
+For a repeatable command-line check, capture the provider responses once. Use a fresh filename and keep the SHA-256 printed on stderr separately.
 
 ```sh
-npm ci --ignore-scripts
-npm run dev
+npm run --silent live -- --record scan.private.gz > scan.json
+node -e "const s = require('./scan.json'); console.log(s.start, s.end, s.report)"
 ```
 
-Open the local URL printed by Vite. Choose **Playground → Same count, same total → Run verification**. Open an issue to compare the two values and inspect the transaction. Select **Fix scenario** to load the clean example, then run again. To create your own case, select a candidate row and change its amount, duplicate it or remove its entire transaction. This only edits in-memory demo records.
+Set `PIN` to that digest. Regenerate `reader.json` from your reader for the printed interval after each code change, then run the comparison offline.
 
-|Check|Command|Expected|
-|---|---|---|
-|Rebuild from 77 compressed ledger batches|npm run rebuild|1,535 rows, 770 ledgers|
-|Run the independent example|npm run cli -- test --processor fixed|PASS, exit 0|
-|Deliberately keep one payment per hash|npm run cli -- test --processor broken|FAIL, 485 missing, exit 1|
-|Keep both transaction count and asset totals unchanged|npm run cli -- test --fixture siblings|FAIL, missing and duplicate|
-|Change reference integrity|npm run cli -- test --fixture broken|INCONCLUSIVE, exit 2|
-|List the 20 scenarios|npm run cli -- fixtures|Scenario identifiers|
-|Verify a candidate|npm run cli -- verify public/actual.json --json|PASS|
-|Inspect an archived transaction|npm run cli -- inspect 9a9f99fa09f6c1b833f47ee1ac9e10f47d794de2a0624da685ad0f63045f4992|Envelope and result evidence|
-
-Use `npm run --silent cli -- ... --json` for machine-readable stdout. Add `--output new-report.json` for a new file, or `--verbose` for issue details. Treat all nonzero codes as a closed gate. 3 means unsupported, 4 input error and 5 internal failure.
-
-## Plug in a reader
-
-In a TypeScript file in the project root, adapt your existing trusted local callback. This is a local package, unpublished on npm.
-
-```ts
-import { verifyProcessor } from './src/sdk.ts'
-import { fixed } from './examples/fixed.ts'
-
-const result = await verifyProcessor({ processor: fixed })
-console.log(result.status, result.matched)
-process.exitCode = result.status === 'PASS' ? 0 : 1
+```sh
+npm run --silent live -- --replay scan.private.gz --sha256 "$PIN" --input reader.json
 ```
 
-Run it with `node --import tsx your-file.ts`. Your callback receives successful classic payment **Horizon records** from the full interval, with no expected rows attached. It should return canonical records. This entry point tests mapping and persistence logic, not your network fetch loop. For other readers export the same interval as JSON or CSV. See [independent examples](examples/README.md), [CI workflow](.github/workflows/page42.yml), and [testing](docs/TESTING.md).
+For this command, **0** means the selected payments matched, **1** means a discrepancy was found and **2** means verification was inconclusive. Block a release on either nonzero result. See the [replay guide](docs/LIVE-VERIFICATION.md) for a complete example with a bundled recording.
 
-## Six fields
+## Why compare individual operations?
 
-|Field|Encoding|
-|---|---|
-|key|64 lowercase hex characters, slash, zero-based index in the original transaction|
-|ledger|Integer sequence, decimal digits in CSV|
-|from, to|Full checksummed G or M addresses|
-|asset|native or CODE:issuer|
-|amount|Positive integer **string** in units of 10⁻⁷, no decimal point|
+If a reader skips one payment and records an equal payment twice, both the row count and the asset total can still match. In **Playground → Same count, same total**, run verification and open the two findings. Select **Fix scenario** and run again to confirm the correction.
 
-Use the six exact field names. See [candidate](public/actual.json) and [raw input](fixtures/horizon.json). Import files up to 16 MiB with the CLI. Use only the same Testnet scope. A filtered account export would be reported as missing records. Reports can contain raw identifiers. Never submit secret keys.
+The Playground includes 20 scenarios based on a [fixed 770-ledger archive](fixtures/README.md) with 1,535 successful classic payments. Its CLI and SDK are useful for testing mapping and persistence logic without a live provider.
 
-## Why use it?
+| Task | Command | Expected result |
+| --- | --- | --- |
+| Test a sample reader | `npm run cli -- test --processor fixed` | 1,535 matches |
+| Keep just one payment per hash | `npm run cli -- test --processor broken` | 485 missing |
+| Preserve counts and totals | `npm run cli -- test --fixture siblings` | Missing and duplicate operations |
+| Supply a damaged reference | `npm run cli -- test --fixture broken` | Inconclusive |
+| Rebuild the reference from ledger metadata | `npm run rebuild` | 770 ledgers |
 
-The [Horizonless comparison](scripts/differential.mjs) can be reproduced with `npm run differential` or `node scripts/differential.mjs --example`. At version 0.1.0, all 1,535 rows matched at the base account level. Requiring full recipients exposed 108 M-address differences. This is a semantic difference in the tested output, not evidence of lost funds. A short script suffices to compare already-correct lists. Page42 supplies the replayed expectations, difficult examples and failure explanations.
+[CLI reference](docs/CLI.md) · [TypeScript SDK](docs/SDK.md) · [Reader examples](examples/README.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-## Playground scope and trust
+## What a pass covers
 
-Protocol 30, Stellar Testnet ledgers 6217200–6217969 inclusive. The replay in [reference.ts](src/reference.ts) verifies the archived sequence, hash chain, transaction sets, results and archive digest. The CLI and browser use a pinned digest of the 1,535 derived rows. Run the rebuild separately to validate the archive. A trusted copy of the code and pins is required.
+Page42 reconstructs successful classic payment operations from Stellar RPC ledger metadata and checks the window boundaries against Horizon. It compares each expected operation with Horizon or your file. Reading the full interval makes a transaction visible even when its hash is absent from the export.
 
-No consensus verification, memo allocation, customer ownership, path payments, custom Soroban transfers or fiat settlement. The 20 scenarios share one window. The fault injections modify local copies only. Browser imports stay in the current tab. After loading, checks can run offline while that tab remains open.
+- **Scope** — Stellar Testnet, protocol 30. A pass applies only to the chosen window and filters. Path payments, Soroban transfers, memo allocation and customer balances are outside the check.
+- **Trust** — RPC and Horizon can share infrastructure. Page42 checks linked headers and transaction results. It does not verify validator consensus or establish customer settlement.
+- **Privacy** — Live scans contact public providers. File contents and filters stay local. Reports and recordings can include public addresses, amounts and unrelated transactions. Keep sensitive data out of shared artifacts.
 
-## Build and verify
+[Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Limitations](docs/LIMITATIONS.md) · [Privacy](docs/PRIVACY.md) · [Testnet evidence](docs/STELLAR-EVIDENCE.md)
+
+## Development
 
 ```sh
 npm run typecheck
@@ -92,14 +86,12 @@ npm run lint
 npm test
 node --import tsx scripts/gates.ts
 npm run build
-npm run browser
-npm run preview
 ```
 
-The browser test starts a preview on port 4247, requires local Chrome and writes screenshots. For profiling run `npm run bench`. The preview serves dist on 127.0.0.1:4242. Deploy only the static dist folder after review.
+Run `npm run browser` with local Chrome for the browser checks. It starts a preview on port 4247 and writes screenshots. Use `npm run preview` to explore the build at `127.0.0.1:4242`.
 
-[Architecture](docs/ARCHITECTURE.md) · [Methodology](docs/METHODOLOGY.md) · [Performance](docs/BENCHMARKS.md) · [Privacy](docs/PRIVACY.md) · [Limits](docs/LIMITATIONS.md) · [Provenance](fixtures/README.md) · [Demo](docs/DEMO.md) · [Full Orbit](docs/HACKATHON.md)
+[Testing](docs/TESTING.md) · [Benchmarks](docs/BENCHMARKS.md) · [Muxed-account comparison](docs/TESTING.md#reproduce-the-muxed-account-comparison) · [Full Orbit guide](docs/HACKATHON.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
-![Issue drill-down](docs/screens/issue.png)
+## License
 
-[MIT](LICENSE) for original code. Third-party code, fonts and public Testnet records retain their own terms. [Dependency inventory](docs/dependencies.csv) and [notices](public/THIRD-PARTY.txt). Review archive redistribution before public release.
+[MIT](LICENSE) covers the original code. Third-party packages, fonts and public Testnet records retain their own terms. See the [dependency inventory](docs/dependencies.csv) and [third-party notices](public/THIRD-PARTY.txt).

@@ -32,3 +32,7 @@ Memo values and types (21–22), path payments, account merges, claimable balanc
 ## Full run
 
 The clean installation passed 213 tests across six files. See [current measurements](BENCHMARKS.md) for Node and browser performance.
+
+## Reproduce the muxed-account comparison
+
+Run `node scripts/differential.mjs --example` to inspect a single recipient or `npm run differential` to compare the full archived window with Horizonless 0.1.0. In the tested version, all 1,535 payments matched when comparing base accounts. Comparing full recipients exposed 108 M-address differences. The comparison measures whether the recipient's subaccount identifier survives conversion. It cannot establish a loss of funds.

@@ -20,10 +20,16 @@ In the browser, open **Live**, select **Verify on Testnet** and wait for a match
 
 ## Reproduce the check
 
-From the project root, use Node.js 24 or later and npm. Start with a fresh window to avoid expired Testnet history.
+Use Node.js 24 or later and npm from the project root. Run the recorded comparison first. The replay reconstructs the two data sources, simulates a missing transaction and restores the original rows. It works after the recorded window expires.
 
 ```sh
 npm ci --ignore-scripts
+npm run orbit
+```
+
+For a fresh read-only comparison, run the following command.
+
+```sh
 npm run --silent live
 ```
 
