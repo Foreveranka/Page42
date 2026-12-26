@@ -1,33 +1,24 @@
-# Recording Page42
+# Page42 · Every payment counts
 
-[DEMO.mp4](DEMO.mp4) is a 90-second English screen recording. Select English subtitles in the player or open [SUBTITLES.srt](SUBTITLES.srt) if the player does not expose the embedded track. The [storyboard](STORYBOARD.md) maps each scene to the application.
+[Film](DEMO.mp4) · [English subtitles](SUBTITLES.srt) · [Storyboard](STORYBOARD.md) · [Script](DEMO-SCRIPT.md)
 
-## Reproduce the recording
+The 90-second film combines original motion graphics, a synthetic English narrator and an original AI-generated instrumental score. Select English captions in your player. The master is 1920 × 1080 at 30 fps.
 
-Run from the Page42 root with the project dependencies installed, local Google Chrome, Node 24+, Python 3, macOS Samantha, FFmpeg with libx264 and ffprobe. The capture uses port 17426 on 127.0.0.1. Allow read-only requests to Stellar Testnet RPC and Horizon for Live. The Playground and example processors use bundled data.
+## What the film shows
 
-These commands replace generated demo files. Use a working copy to retain the supplied cut.
+- Friday evening is a fictional setup. The two illustrated receipts use the equal-value payments in the [Playground scenario](../src/scenarios.ts). The duplicate exists only in the simulated export.
+- The browser frames come from the running app, captured at 2880 × 2640. Camera motion, highlights and the pointer were added in the edit. The provider wait is condensed.
+- Live reads Stellar Testnet ledgers 6456930 through 6456939. The [capture notes](LIVE-RESULTS.txt) distinguish this check from an earlier walkthrough. The simulated omission and restore operate on a local copy.
+- The final command card summarizes the output of `npm run orbit`. This command uses an archived capture of the same range and works offline once dependencies are installed. Fresh network queries depend on provider retention.
 
-```sh
-node demo/record.mjs &&
-python3 demo/narrate.py &&
-sh demo/render.sh &&
-python3 demo/verify.py
-```
+## Verify the master
 
-The recorder starts its own Vite server with a cache under `demo/.work/`. Playwright opens an isolated Chrome context, enlarges the page, adds a pointer ring and records browser frames with their capture times. The short terminal insert displays the actual stdout and commands from two local CLI processes. No desktop or personal browser session is captured. The camera and microphone are unused. The English voice is synthesized locally with macOS `say`.
+Run `python3 demo/verify.py` from the repository root with FFmpeg and ffprobe installed. The script decodes the video and audio, checks timing and compares the English subtitle track with both text files.
 
-## Check the evidence
+## Separate screen walkthrough
 
-- The opening Playground uses the [pinned reference](../src/trust.ts) and [local scenarios](../src/scenarios.ts). **Fix scenario** restores the clean export in memory. The terminal tests the [broken](../examples/broken.ts) and [fixed](../examples/fixed.ts) examples separately.
-- Live starts around 00:59. The browser reads Testnet ledgers 6456930 through 6456939. The end field is exclusive. A new context needs no account or login. The recorder allows only the local app and the specified public read methods. Once the initial comparison succeeds, the recorder takes the browser offline before the simulation and restore.
-- The supplied recording shortens the provider wait to fit the narration. Timing is editorial and should not be used as a benchmark. The counts, timestamp and statuses are the application’s own output.
-- The Live run depends on provider retention. If this window expires, use a recent range for a new recording and revise the request allowlist, expected counts, narration, captions and notes together. The script stops if the recorded claims cannot be verified.
-
-## Validate the supplied file
+The original capture utilities produce a different technical walkthrough under `demo/.work/`. They leave the film and its subtitles untouched. They require the project dependencies, Chrome, macOS with the Samantha voice, Python 3, FFmpeg and read access to Testnet. The recorder uses localhost port 17426 and requires the provider to retain the selected ledgers.
 
 ```sh
-python3 demo/verify.py
+node demo/record.mjs && python3 demo/narrate.py && sh demo/render.sh
 ```
-
-This decodes the complete video and audio, checks the duration and frame count, compares the embedded captions to the SRT and transcript, and checks for narration during every cue. The verification script runs offline. [Source notes in Turkish](KANITLAR.md) document the capture and the two different data windows.

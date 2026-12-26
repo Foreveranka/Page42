@@ -1,3 +1,26 @@
+Page42 · Every payment counts · Film capture
+
+02　Verification report
+PASS
+Horizon comparison
+Expected
+18
+Recorded
+18
+Matched
+18
+
+Ledgers 6456930–6456939 · 445 transactions scanned · 10 linked headers
+
+RPC boundary hashes checked against Horizon · 2026-12-26T18:32:55.786Z
+
+Report
+Export rows
+
+Local omission · 18 expected · 17 recorded · 17 matched · FAIL
+Restore · 18 expected · 18 recorded · 18 matched · PASS
+
+--- Independent earlier walkthrough of the same ledger range ---
 Page42 · Live · 2026-12-26 UTC
 Browser report excerpts from the recorded session
 
@@ -12,7 +35,7 @@ getLedgers
 /payments
 
 Provider wait in capture: 6.819 s
-Provider wait in final cut: 4.800 s
+Provider wait in the separate screen walkthrough: 4.800 s
 
 --- Initial comparison ---
 

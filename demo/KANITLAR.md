@@ -2,7 +2,7 @@
 
 ## 26 Aralık 2026 · Live
 
-Kayıt sırasında uygulamanın gösterdiği sorgu zamanı **2026-12-26 18:12:40.182 UTC**. Temiz Chrome oturumunda giriş yapmadan, yerel Vite sunucusunda 17426 numaralı bağlantı noktasını kullandım. Başlangıç 6456930 dahil, bitiş 6456940 hariç. Rapor 10 bağlı defter başlığı ve taranan 445 işlem gösterdi. Başarılı klasik ödeme sayısı 18.
+Filmde görünen sorgu zamanı **2026-12-26 18:32:55.786 UTC**. Yerel uygulamanın ekranlarını ayrı bir Chrome oturumunda 2880 × 2640 piksel çözünürlükte kaydettik. Başlangıç 6456930 dahil, bitiş 6456940 hariç. Rapor 10 bağlı defter başlığı ve taranan 445 işlem gösterdi. Başarılı klasik ödeme sayısı 18.
 
 | Kayıttaki adım | Beklenen | Kaydedilen | Eşleşen | Sonuç |
 | --- | ---: | ---: | ---: | --- |
@@ -10,9 +10,9 @@ Kayıt sırasında uygulamanın gösterdiği sorgu zamanı **2026-12-26 18:12:40
 | Yerel kopyadan bir işlemi çıkarma | 18 | 17 | 17 | FAIL |
 | Horizon satırlarını geri yükleme | 18 | 18 | 18 | PASS |
 
-İlk sonuçtan sonra tarayıcıyı çevrimdışı yaptım. Eksik işlem ve eksik ödeme uyarıları aynı yerel değişikliğe ait. Testnet üzerinde işlem gönderilmedi. Ağdaki veriler değişmedi. Kayıtta sağlayıcı bekleme süresi 6,819 saniyeden 4,8 saniyeye kısaltıldı. Bu süre bir performans ölçümü olarak kullanılmamalı.
+Eksik işlem ve eksik ödeme uyarıları aynı yerel değişikliğe ait. Ağdaki veriler değişmedi. İmleç hareketlerini ve vurguları kurguda ekledik. Ağ yanıtını beklediğimiz bölümü kısalttık. Cuma akşamı geçen açılış temsili.
 
-- [Kayıt sırasındaki uygulama çıktıları](LIVE-RESULTS.txt) ve [tarayıcı kontrolleri](record.mjs) sonuçların birincil dayanaklarıdır. [Live bileşeni](../web/Live.tsx) kullanıcı arayüzünü, [veri okuma ve karşılaştırma kodu](../src/live.ts) kapsamı ve yerel simülasyonu gösterir.
+- [Filmdeki sorgu ve önceki kontrol](LIVE-RESULTS.txt) aynı aralıkta iki ayrı çalıştırmayı gösterir. [Live bileşeni](../web/Live.tsx) kullanıcı arayüzünü, [veri okuma ve karşılaştırma kodu](../src/live.ts) kapsamı ve yerel simülasyonu gösterir.
 - 26 Aralık 2026 tarihinde kullanılan Horizon sınırları [6456929](https://horizon-testnet.stellar.org/ledgers/6456929) ve [6456939](https://horizon-testnet.stellar.org/ledgers/6456939) idi. [Ödeme sorgusu](https://horizon-testnet.stellar.org/payments?order=asc&limit=200&cursor=27732303182561280) başlangıç imlecini kullanır. Uygulama bitiş sınırını ve klasik ödeme filtresini ayrıca uygular.
 - 26 Aralık 2026 tarihinde incelenen Stellar belgeleri [RPC getLedgers](https://developers.stellar.org/docs/data/apis/rpc/api-reference/methods/getLedgers) ve [Horizon List All Payments](https://developers.stellar.org/docs/data/apis/horizon/api-reference/list-all-payments) yöntemlerini açıklar. Sağlayıcıların geçmiş saklama süreleri nedeniyle aynı aralığa daha sonra erişilemeyebilir. Sonuç yalnızca bu aralık ve ödeme türü için geçerlidir.
 
@@ -25,7 +25,7 @@ Kayıt sırasında uygulamanın gösterdiği sorgu zamanı **2026-12-26 18:12:40
 - [Hatalı işlemci](../examples/broken.ts) işlem başına ilk ödemeyi tutunca 485 ödeme eksik kalıyor. [Düzeltilmiş örnek](../examples/fixed.ts) tüm 1.535 ödemeyi eşleştiriyor. Playground'daki sıfırlama yalnızca örnek veriyi değiştiriyor.
 - [Senaryo testleri](../tests/scenarios.test.ts) ve [CLI testleri](../tests/cli.test.ts) birlikte çalıştırıldığında 28 test geçti.
 
-[Live testlerinde](../tests/live.test.ts) aynı pencerenin yerel kaydıyla çalışan 18 test de geçti. Bu testlerdeki tekrar oynatma, videoda 26 Aralık 2026 tarihinde yapılan gerçek ağ sorgusundan ayrıdır. Çıktı denetimi 90 saniye, 1.920 × 1.080 çözünürlük, 2.250 kare ve sesle birlikte 25 İngilizce altyazı doğruladı.
+[Live testlerinde](../tests/live.test.ts) aynı pencerenin yerel kaydıyla çalışan 18 test de geçti. Bu testlerdeki tekrar oynatma, videoda 26 Aralık 2026 tarihinde yapılan gerçek ağ sorgusundan ayrıdır. Çıktı denetimi 90 saniye, 1.920 × 1.080 çözünürlük, 2.700 kare ve sesle birlikte 31 İngilizce altyazı doğruladı.
 
 Arşivdeki işlem için kullanılan salt okunur komut aşağıdadır.
 

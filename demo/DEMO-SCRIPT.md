@@ -1,46 +1,39 @@
-# Page42 · Demo script
+# Page42 · Every payment counts
 
-[Watch the demo](DEMO.mp4) · [English subtitles](SUBTITLES.srt) · [Narration](VOICEOVER.txt)
+[Film](DEMO.mp4) · [English captions](SUBTITLES.srt) · [Storyboard](STORYBOARD.md)
 
-## 00:00–00:18 · Can the totals hide a missing payment?
+## 00:00–00:12 · Friday, 5:59 PM
 
-Show the two counts and matching totals in the home preview. Run Same count, same total.
+> It's Friday. You're about to ship a payment update. You check the export against Stellar. Same number of payments. Every total matches.
 
-> Could a payment disappear while every total still matches? Your reader recorded 1,535 payments. The count and every asset total agree. But here, two payments of two lumens went to different recipients. Our demo replaces one record with a copy of the other.
+## 00:12–00:18 · One missing record
 
-## 00:18–00:35 · Find the duplicate
+> So, how did one of these payments disappear?
 
-Open the Playground, verify the same input and expand DUPLICATE PAYMENT.
+## 00:18–00:35 · A pair of receipts
 
-> In the Playground, look at the unique keys. Run verification. Only 1,533 records match. Open the duplicate. We expected one copy of this operation and found two. The other payment is missing.
+> Here's the trick. Two people each received two lumens. In our test, the app recorded the first payment twice. It skipped the second one. Four lumens either way. See the problem?
 
-## 00:35–00:47 · Inspect the missing transaction
+## 00:35–00:41 · Page42
 
-Switch to Missing transaction. Run verification and inspect the first issue.
+> Page42 checks your records against the Stellar ledger, one operation at a time.
 
-> Now drop an entire transaction. Three payments vanish together. Operation nine comes from a recorded Stellar Testnet transaction.
+## 00:41–00:54 · Playground
 
-## 00:47–00:58 · Reset the sample and test a processor
+> Watch what happens when we run the check. There's the duplicate. And right below it, the payment we missed. Now we know exactly where to look.
 
-Restore clean data with Fix scenario. Show the two local example processors in succession.
+## 00:54–01:06 · Live
 
-> Fix scenario restores the pinned demo. The clean export passes. The command line catches a different bug. The corrected processor keeps every payment.
+> Let's try it on ten ledgers from the Stellar Testnet. Page42 reads the ledger data and compares it with Horizon. All eighteen payments match.
 
-## 00:58–01:08 · Read a Testnet window
+## 01:06–01:20 · Remove and restore
 
-Select Live and enter 6456930 as the start and 6456940 as the exclusive end. Run Verify on Testnet.
+> Now, take one transaction out of the local copy. There it is. The payment went through. Our export missed it. Put it back, and all eighteen match.
 
-> Now open Live. Pick ten ledgers on Stellar Testnet. With no login, Page42 reads the ledgers and compares their payments with Horizon.
+## 01:20–01:25 · Offline replay
 
-## 01:08–01:22 · Reproduce an omission locally
+> Save this test, and you can run it offline before every release.
 
-Hold on the passing comparison, simulate one missing transaction and expand its issue.
+## 01:25–01:30 · Close
 
-> It scanned 445 transactions. All eighteen classic payments match. Remove one transaction from a local copy. The report flags the missing transaction and its missing payment.
-
-## 01:22–01:30 · Restore and verify
-
-Restore the Horizon rows. Keep the passing report and the ledger range visible.
-
-> Restore the Horizon rows. All eighteen match again. Page42 checks Stellar payments, operation by operation.
-
+> Page42. Every payment counts.

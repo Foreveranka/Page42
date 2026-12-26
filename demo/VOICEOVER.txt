@@ -1,25 +1,31 @@
-Could a payment disappear while every total still matches?
-Your reader recorded 1,535 payments.
-The count and every asset total agree.
-But here, two payments of two lumens went to different recipients.
-Our demo replaces one record with a copy of the other.
-In the Playground, look at the unique keys.
-Run verification. Only 1,533 records match.
-Open the duplicate. We expected one copy of this operation and found two.
-The other payment is missing.
-Now drop an entire transaction.
-Three payments vanish together.
-Operation nine comes from a recorded Stellar Testnet transaction.
-Fix scenario restores the pinned demo.
-The clean export passes.
-The command line catches a different bug.
-The corrected processor keeps every payment.
-Now open Live. Pick ten ledgers on Stellar Testnet.
-With no login, Page42 reads the ledgers and compares their payments with Horizon.
-It scanned 445 transactions.
-All eighteen classic payments match.
-Remove one transaction from a local copy.
-The report flags the missing transaction
-and its missing payment.
-Restore the Horizon rows. All eighteen match again.
-Page42 checks Stellar payments, operation by operation.
+It's Friday.
+You're about to ship a payment update.
+You check the export against Stellar.
+Same number of payments.
+Every total matches.
+So, how did one of these payments disappear?
+Here's the trick.
+Two people each received two lumens.
+In our test, the app recorded the first payment twice.
+It skipped the second one.
+Four lumens either way.
+See the problem?
+Page42 checks your records against the Stellar ledger,
+one operation at a time.
+Watch what happens when we run the check.
+There's the duplicate.
+And right below it, the payment we missed.
+Now we know exactly where to look.
+Let's try it on ten ledgers from the Stellar Testnet.
+Page42 reads the ledger data
+and compares it with Horizon.
+All eighteen payments match.
+Now, take one transaction out of the local copy.
+There it is.
+The payment went through.
+Our export missed it.
+Put it back, and all eighteen match.
+Save this test, and you can run it
+offline before every release.
+Page42.
+Every payment counts.

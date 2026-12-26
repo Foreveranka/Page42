@@ -1,6 +1,6 @@
 ## Full Orbit film
 
-[90-second English demo](../demo/DEMO.mp4) · [Subtitles](../demo/SUBTITLES.srt) · [Capture guide](../demo/RECORDING-GUIDE.md). The voice is synthetic. The provider wait is shortened by two seconds. Use `npm run orbit` to reproduce the live section offline. The earlier walkthrough follows.
+[90-second English demo](../demo/DEMO.mp4) · [Subtitles](../demo/SUBTITLES.srt) · [Capture guide](../demo/RECORDING-GUIDE.md). The voice is synthetic. The film combines captured app states with animated illustrations and condenses the provider wait. Use `npm run orbit` to reproduce the live section offline. The earlier walkthrough follows.
 
 # Page42 demo
 

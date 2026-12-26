@@ -55,5 +55,5 @@ for i,(name,start,end,text,speed) in enumerate(lines):
     captions.append(f'{i+1}\n{stamp(start)} --> {stamp(end)}\n{text}\n')
 filters.append(''.join(f'[a{i}]' for i in range(len(lines)))+f'amix=inputs={len(lines)}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=7,aresample=48000,apad=whole_len=4320000,atrim=end_sample=4320000[vo]')
 run(args+['-filter_complex',';'.join(filters),'-map','[vo]',work/'voice.wav'],check=True)
-(base/'VOICEOVER.txt').write_text('\n'.join(t.replace('\n',' ') for _,_,t in cues)+'\n')
-(base/'SUBTITLES.srt').write_text('\n'.join(captions))
+(work/'VOICEOVER.txt').write_text('\n'.join(t.replace('\n',' ') for _,_,t in cues)+'\n')
+(work/'SUBTITLES.srt').write_text('\n'.join(captions))

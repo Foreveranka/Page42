@@ -12,7 +12,7 @@ info = json.loads(check_output(['ffprobe', '-v', 'error', '-of', 'json',
 video, audio, subs = info['streams']
 assert float(info['format']['duration']) == 90
 assert (video['width'], video['height'], video['codec_name']) == (1920, 1080, 'h264')
-assert video['r_frame_rate'] == '25/1' and int(video['nb_frames']) == 2250
+assert video['r_frame_rate'] == '30/1' and int(video['nb_frames']) == 2700
 assert (audio['codec_name'], subs['codec_name']) == ('aac', 'mov_text')
 assert all(s['tags']['language'] == 'eng' for s in [audio, subs])
 run(['ffmpeg', '-v', 'error', '-xerror', '-i', movie, '-map', '0:v', '-map', '0:a',
@@ -41,4 +41,4 @@ for n, block in enumerate(external.split('\n\n'), 1):
     last_end = end
     lines.append(text)
 assert normalized(' '.join(lines)) == normalized((folder/'VOICEOVER.txt').read_text())
-print(f'PASS · 90 s · 1920×1080 · 2250 frames · {len(lines)} English captions with audio · transcript matches')
+print(f'PASS · 90 s · 1920×1080 · 2700 frames · {len(lines)} English captions with audio · transcript matches')
