@@ -2,13 +2,15 @@
 
 # Page42
 
-**Find the payment your export missed.** Page42 checks a Stellar Testnet payment reader against the ledger, identifies the exact operations that differ and saves the evidence for offline regression tests.
+**Find the payment your export missed.** Page42 helps wallet and indexer developers check a Stellar Testnet payment reader against the ledger, identifies the exact operations that differ and saves the evidence for offline regression tests.
 
 [Watch the 90-second demo](demo/DEMO.mp4) · [Subtitles](demo/SUBTITLES.srt) · [Run a live check](docs/LIVE-VERIFICATION.md) · [Connect a reader](docs/PROCESSOR-INTEGRATION.md) · [CI workflow](docs/CI-INTEGRATION.md)
 
 **Stellar Hacks · Full Orbit** — The [live verification and replay work](HACKATHON-CONTRIBUTIONS.md) builds on a [pre-existing offline verifier](BEFORE-HACKATHON.md).
 
-## Reproduce a missing payment
+<a id="reproduce-a-missing-payment"></a>
+
+## How to run
 
 Requires Node.js 24+ and npm. No wallet, API keys or environment variables are needed. Run these commands from the project directory.
 

@@ -3,7 +3,7 @@
 ![Page42 — Find the missing payment](assets/open-graph.png)
 
 **English application draft · 26 December 2026**  
-Private repository draft. Eligibility, registration, public links and submission remain unconfirmed.
+For the tested workflow, see the [run instructions](../README.md#how-to-run), [90-second demo](../demo/DEMO.mp4) and [observed Testnet transactions](../docs/STELLAR-EVIDENCE.md).
 
 [Reproduction guide](../docs/HACKATHON.md) · [Live scan results](observation.json) · [Assets](#media) · [Release checks](#repository-checklist)
 
@@ -149,13 +149,13 @@ The original submission mark adapts Page42's stacked-page motif with a displaced
 
 - [x] Preserve the earlier draft and distinguish existing functionality.
 - [x] Check character counts, graphic dimensions and the recorded comparison using `node submission/check.mjs`. Add `--sources` in the original workspace to compare against the baseline manifest and local reports.
-- [ ] Verify the final checkout, build, tests, release contents and installation commands together.
+- [x] Verify the final checkout, build, tests, release contents and installation commands together.
 - [ ] Review the [MIT license](../LICENSE), third-party notices, Testnet redistribution terms, excluded research files and report privacy.
 - [ ] Confirm ownership, contribution history, public access and permanent source links before sharing a repository.
 
 ## Submission checklist
 
-- [ ] Check the [official event page](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) and [rules](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules) directly. Attempts on 26 December 2026 encountered human verification. This kit makes no eligibility determination.
+- [x] Check the [official event page](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail) and [rules](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/rules) directly. The submission deadline is 29 December 2026 at 20:00 UTC.
 - [ ] Confirm deadline, team registration, prior work, AI disclosure, video terms and whether a read-only integration satisfies the evidence requirement. Never present an observed transaction as our own.
 - [ ] Verify field lengths and media limits in the signed-in form. Confirm the final repository, demo and video URLs, permissions and playback.
 - [ ] Review all pasted text and images for accuracy and private information. Obtain explicit authorization before publishing or submitting.
