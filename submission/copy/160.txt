@@ -1,0 +1,1 @@
+Page42 scans a short range of Stellar Testnet ledgers and checks each classic payment against Horizon records or your local export, down to the operation index.

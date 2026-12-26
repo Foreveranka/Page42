@@ -1,0 +1,157 @@
+{
+  "name": "stellar-classic-v1",
+  "schema": 1,
+  "network": "testnet",
+  "protocol": 30,
+  "start": 6217200,
+  "endExclusive": 6217970,
+  "captured": "2026-12-13",
+  "raw": "ledgers/",
+  "reference": "../public/reference.json",
+  "source": "getLedgers / Horizon payments",
+  "referenceSHA256": "6e980adb4d1c8c3490c3709d7b9c1476302a372c6dd91946fe3c058e54dd54cd",
+  "expected": 1535,
+  "scope": "Successful classic payments only. No memo or general Soroban events.",
+  "cases": [
+    {
+      "id": "same-total",
+      "name": "Same count, same total",
+      "description": "Replace one 2 XLM record with another sent to a different recipient.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "clean",
+      "name": "Clean processor",
+      "description": "Compare an independent Horizon export to the ledger reference.",
+      "origin": "REAL_LEDGER_DATA",
+      "expectedStatus": "PASS"
+    },
+    {
+      "id": "transaction",
+      "name": "Missing transaction",
+      "description": "Skip an entire transaction containing three payments.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "muxed",
+      "name": "Muxed account loss",
+      "description": "Replace a full M address with its underlying G account.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "missing",
+      "name": "Missing payment",
+      "description": "Drop one operation from a multi-payment transaction.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "duplicate",
+      "name": "Duplicate payment",
+      "description": "Record a payment twice after a retry.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "amount",
+      "name": "Off by one stroop",
+      "description": "Increase a payment by the smallest possible unit.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "issuer",
+      "name": "Wrong issuer",
+      "description": "Keep the asset code but substitute a different issuer.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "pagination",
+      "name": "Pagination boundary",
+      "description": "Skip a payment after a real Horizon page break.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "fee",
+      "name": "Fee bump handling",
+      "description": "Record a fee-bumped payment under the inner transaction hash.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "events",
+      "name": "Transfer events only",
+      "description": "Model a reader that omits mint and burn payments.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "siblings",
+      "name": "Repeated sibling",
+      "description": "Duplicate operation 4 in place of operation 3, preserving both transaction count and totals.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "mint",
+      "name": "Issuance omitted",
+      "description": "Skip every issued payment originating from its issuer.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "burn",
+      "name": "Redemption omitted",
+      "description": "Skip payments returned to the issuer.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "source",
+      "name": "Wrong source",
+      "description": "Attribute an operation to the wrong sender.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "recipient",
+      "name": "Wrong recipient",
+      "description": "Substitute a different public destination.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "index",
+      "name": "Offset index",
+      "description": "Read a zero-based operation index as one-based.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "batch",
+      "name": "Batch retry",
+      "description": "Replay the first ten rows of the export.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "hash",
+      "name": "Hash deduplication",
+      "description": "Keep only the first payment of each transaction.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "FAIL"
+    },
+    {
+      "id": "broken",
+      "name": "Broken reference",
+      "description": "Truncate the expected records and test the integrity guard.",
+      "origin": "CONTROLLED_MUTATION",
+      "expectedStatus": "INCONCLUSIVE"
+    }
+  ]
+}

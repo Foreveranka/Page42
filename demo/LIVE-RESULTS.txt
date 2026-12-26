@@ -1,0 +1,76 @@
+Page42 · Live · 2026-12-26 UTC
+Browser report excerpts from the recorded session
+
+Read-only Testnet requests in capture order
+/
+getNetwork
+getHealth
+/ledgers/6456929
+/ledgers/6456939
+getLedgers
+getLedgers
+/payments
+
+Provider wait in capture: 6.819 s
+Provider wait in final cut: 4.800 s
+
+--- Initial comparison ---
+
+02　Verification report
+PASS
+Horizon comparison
+Expected
+18
+Recorded
+18
+Matched
+18
+
+Ledgers 6456930–6456939 · 445 transactions scanned · 10 linked headers
+
+RPC boundary hashes checked against Horizon · 2026-12-26T18:12:40.182Z
+
+Report
+Export rows
+
+--- Offline simulation ---
+
+02　Verification report
+FAIL
+Simulated omission
+Expected
+18
+Recorded
+17
+Matched
+17
+
+Ledgers 6456930–6456939 · 445 transactions scanned · 10 linked headers
+
+RPC boundary hashes checked against Horizon · 2026-12-26T18:12:40.182Z
+
+One transaction was removed from a local copy. Network records are unchanged.
+
+MISSING_TRANSACTION · 3c0fa10ad…2cc7d/0
+MISSING_PAYMENT · 3c0fa10ad…2cc7d/0
+Report
+Export rows
+
+--- Offline restore ---
+
+02　Verification report
+PASS
+Horizon comparison
+Expected
+18
+Recorded
+18
+Matched
+18
+
+Ledgers 6456930–6456939 · 445 transactions scanned · 10 linked headers
+
+RPC boundary hashes checked against Horizon · 2026-12-26T18:12:40.182Z
+
+Report
+Export rows

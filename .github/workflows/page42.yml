@@ -1,0 +1,60 @@
+name: Page42
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      processor:
+        description: Select broken to demonstrate a failing gate
+        type: choice
+        options: [adapter, fixed, broken]
+        default: adapter
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24.24.0'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify bundled public Testnet payments
+        id: gate
+        env:
+          PROCESSOR: ${{ inputs.processor || 'adapter' }}
+        run: |
+          npm run --silent cli -- test --processor "$PROCESSOR" --offline \
+            --output "$RUNNER_TEMP/page42.json" --markdown "$RUNNER_TEMP/page42.md"
+      - name: Summarize the payment check
+        if: always() && steps.gate.outcome != 'skipped'
+        run: |
+          if [ -s "$RUNNER_TEMP/page42.md" ]; then
+            cat "$RUNNER_TEMP/page42.md" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'Page42 could not produce a verdict. Check the verification log.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+      - name: Preserve public fixture reports on success or failure
+        if: always() && steps.gate.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: page42-report
+          path: |
+            ${{ runner.temp }}/page42.json
+            ${{ runner.temp }}/page42.md
+          retention-days: 7
+          if-no-files-found: error
+      - run: npm run cli -- doctor
+      - run: node --import tsx examples/run.mjs
+      - run: npm run orbit
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

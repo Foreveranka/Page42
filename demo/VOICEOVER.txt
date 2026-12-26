@@ -1,0 +1,25 @@
+Could a payment disappear while every total still matches?
+Your reader recorded 1,535 payments.
+The count and every asset total agree.
+But here, two payments of two lumens went to different recipients.
+Our demo replaces one record with a copy of the other.
+In the Playground, look at the unique keys.
+Run verification. Only 1,533 records match.
+Open the duplicate. We expected one copy of this operation and found two.
+The other payment is missing.
+Now drop an entire transaction.
+Three payments vanish together.
+Operation nine comes from a recorded Stellar Testnet transaction.
+Fix scenario restores the pinned demo.
+The clean export passes.
+The command line catches a different bug.
+The corrected processor keeps every payment.
+Now open Live. Pick ten ledgers on Stellar Testnet.
+With no login, Page42 reads the ledgers and compares their payments with Horizon.
+It scanned 445 transactions.
+All eighteen classic payments match.
+Remove one transaction from a local copy.
+The report flags the missing transaction
+and its missing payment.
+Restore the Horizon rows. All eighteen match again.
+Page42 checks Stellar payments, operation by operation.

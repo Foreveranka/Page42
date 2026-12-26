@@ -1,0 +1,1 @@
+Did your reader record every payment? Page42 reads a bounded range of Stellar Testnet ledgers via Stellar RPC and compares successful classic payments with Horizon or your exports. Drop one transaction locally and see exactly which operations disappear. The scan never signs or submits a transaction.
