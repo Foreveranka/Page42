@@ -1,3 +1,4 @@
+import { readArchive } from './archive.ts'
 import { readProvider } from './response.ts'
 import { createHash } from 'node:crypto'
 import { gzipSync, gunzipSync } from 'node:zlib'
@@ -27,18 +28,5 @@ export async function recordWindow(range: Query, provider: typeof fetch = fetch)
 export async function replayWindow(bytes: Uint8Array, sha: string) {
   if (!/^[a-f0-9]{64}$/.test(sha) || fingerprint(bytes) !== sha)
     throw Error('Recording does not match the separately retained SHA-256')
-  const archive = JSON.parse(gunzipSync(bytes, { maxOutputLength: limit }).toString('utf8'))
-  if (
-    archive.version !== 1 ||
-    !Number.isSafeInteger(archive.start) ||
-    !Number.isSafeInteger(archive.end) ||
-    !Number.isFinite(Date.parse(archive.retrieved))
-  )
-    throw Error('Unsupported recording')
-  const data = await capture({ start: archive.start, end: archive.end }, async (url, init) => {
-    const k = String(url) + (init?.body || '')
-    if (!Object.hasOwn(archive.responses, k)) throw Error('Incomplete recording')
-    return Response.json(archive.responses[k])
-  })
-  return { data, retrieved: archive.retrieved as string }
+  return readArchive(gunzipSync(bytes, { maxOutputLength: limit }).toString('utf8'))
 }

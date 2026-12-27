@@ -2,11 +2,23 @@
 
 # Page42
 
+[![Page42 CI](https://github.com/Foreveranka/Page42/actions/workflows/page42.yml/badge.svg)](https://github.com/Foreveranka/Page42/actions/workflows/page42.yml)
+
 **Find the payment your export missed.** Page42 helps wallet and indexer developers check a Stellar Testnet payment reader against the ledger, identifies the exact operations that differ and saves the evidence for offline regression tests.
 
-[Watch the 90-second demo](demo/DEMO.mp4) · [Subtitles](demo/SUBTITLES.srt) · [Run a live check](docs/LIVE-VERIFICATION.md) · [Connect a reader](docs/PROCESSOR-INTEGRATION.md) · [CI workflow](docs/CI-INTEGRATION.md)
+[Try the interactive demo](https://page42.vercel.app/#Replay) · [Check live Testnet](https://page42.vercel.app/#Live) · [Watch the 90-second demo](https://page42.vercel.app/demo.mp4) · [Subtitles](demo/SUBTITLES.srt) · [Run a live check](docs/LIVE-VERIFICATION.md) · [Connect a reader](docs/PROCESSOR-INTEGRATION.md) · [CI workflow](docs/CI-INTEGRATION.md)
 
 **Stellar Hacks · Full Orbit** — The [live verification and replay work](HACKATHON-CONTRIBUTIONS.md) builds on a [pre-existing offline verifier](BEFORE-HACKATHON.md).
+
+## Try a real integration
+
+| Case | What to check | Result after repair |
+| --- | --- | --- |
+| [Stellar Wallet SDK and JS SDK](https://page42.vercel.app/#Replay) | The app stops reading after five payments | All 20 match across four pages |
+| [Same total](https://page42.vercel.app/#Replay/Totals) | One duplicate masks an omission in a 37-row export | Exact matches rise from 35 to 37 |
+| [Horizonless 0.1.0](https://page42.vercel.app/#Replay/Horizonless) | Base account survives conversion, customer ID is missing | The adapter preserves the full M address |
+
+[Reproduce the SDK reads and inspect the evidence](docs/WALLET.md) · [Share developer feedback](https://github.com/Foreveranka/Page42/issues/new?template=field-test.md)
 
 <a id="reproduce-a-missing-payment"></a>
 

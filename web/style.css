@@ -97,28 +97,30 @@ button {
   justify-content: center;
   border-radius: 7px;
 }
-button:hover:not(:disabled),
-.picked {
-  background: var(--light);
-  color: var(--accent);
+.code button {
+  margin-left: auto;
+  padding: 2px;
+}
+dialog a {
+  margin: 15px 0;
+  display: block;
 }
 button:disabled {
   opacity: 0.5;
   cursor: default;
 }
+dialog a,
 a:hover,
 nav .active,
-.strip button,
-.doc a:not(.btn),
-dialog a {
+.strip button {
   color: var(--accent);
 }
-a:focus-visible,
-button:focus-visible,
-summary:focus-visible,
-select:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
+button:hover:not(:disabled),
+.picked {
+  background: var(--light);
+  color: var(--accent);
+}
+:is(a, button, summary, select, input, textarea):focus-visible {
   outline: 3px solid #967eff;
   outline-offset: 3px;
 }
@@ -151,6 +153,16 @@ nav {
   margin-left: 34px;
   gap: 30px;
   color: var(--soft);
+}
+label {
+  min-width: 0;
+}
+dialog label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 10px 0;
+  font-size: 14px;
 }
 .network,
 .eyebrow,
@@ -250,6 +262,10 @@ p {
   max-width: 535px;
   line-height: 1.55;
 }
+dialog .buttons {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
 .hero .buttons {
   margin-top: 31px;
   gap: 13px;
@@ -265,6 +281,9 @@ select {
   font-size: 14px;
   font-weight: 540;
   white-space: nowrap;
+}
+details .btn {
+  margin-top: 15px;
 }
 .btn:hover {
   border-color: var(--accent);
@@ -333,9 +352,6 @@ h3 {
   padding: 0 30px;
   min-width: 0;
 }
-.stats > div + div {
-  border-left: 1px solid var(--line);
-}
 .stats strong {
   font-size: 29px;
   letter-spacing: -1.2px;
@@ -361,9 +377,6 @@ h3 {
 [role="alert"] {
   color: var(--danger);
 }
-.stats .Matches svg {
-  stroke-width: 3;
-}
 .strip {
   background: var(--wash);
   font-size: 13px;
@@ -372,9 +385,6 @@ h3 {
   border-top: 1px solid var(--line);
   padding: 15px 25px;
   overflow-wrap: anywhere;
-}
-.strip span {
-  max-width: 100%;
 }
 .features,
 .grid {
@@ -387,26 +397,19 @@ article {
   padding: 25px;
   min-width: 0;
 }
-article > svg:first-child {
-  color: var(--accent);
-  width: 23px;
-  height: 23px;
-}
 article h3,
-dialog h3,
-.doc h3 {
+dialog h3 {
   margin: 12px 0 8px;
+}
+details article {
+  padding-top: 14px;
 }
 .grid article {
   display: flex;
   flex-direction: column;
   align-items: start;
 }
-.grid article p {
-  flex: 1;
-}
-.grid .buttons,
-dialog .buttons {
+.grid .buttons {
   margin-top: 20px;
   flex-wrap: wrap;
 }
@@ -422,9 +425,6 @@ footer .brand {
 footer img {
   width: 23px;
 }
-footer a:last-child {
-  margin-left: auto;
-}
 .intro {
   padding: 54px 0 32px;
 }
@@ -438,6 +438,9 @@ h2 {
 .intro p {
   max-width: 720px;
   font-size: 17px;
+}
+.grid article p {
+  flex: 1;
 }
 select,
 input,
@@ -468,9 +471,6 @@ select {
 label.grow input {
   width: 295px;
 }
-label {
-  min-width: 0;
-}
 .tr {
   display: grid;
   grid-template-columns: 1.25fr 0.84fr 1.35fr 1fr 0.65fr 20px;
@@ -487,9 +487,13 @@ label {
   font-size: 13px;
   font-weight: 450;
 }
-.tr code:first-child,
 .tr svg {
   color: var(--accent);
+}
+article > svg:first-child {
+  color: var(--accent);
+  width: 23px;
+  height: 23px;
 }
 .pages {
   justify-content: center;
@@ -519,17 +523,17 @@ summary span {
 summary svg:last-child {
   margin-left: auto;
 }
+.stats .Matches svg {
+  stroke-width: 3;
+}
+.strip span {
+  max-width: 100%;
+}
 summary code {
   color: var(--soft);
 }
 details[open] summary {
   background: var(--wash);
-}
-details article {
-  padding-top: 14px;
-}
-details .btn {
-  margin-top: 15px;
 }
 .pair {
   display: grid;
@@ -551,16 +555,18 @@ details .btn {
   overflow-wrap: anywhere;
   font-size: 13px;
 }
+.stats > div + div {
+  border-left: 1px solid var(--line);
+}
+.tr code:first-child {
+  color: var(--accent);
+}
 .code {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   margin: 16px 0;
   border: 1px solid var(--line);
-}
-.code button {
-  margin-left: auto;
-  padding: 2px;
 }
 dialog {
   max-width: min(94%, 680px);
@@ -579,13 +585,6 @@ dialog::backdrop {
   right: 14px;
   top: 14px;
 }
-dialog label {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0;
-  font-size: 14px;
-}
 dialog label input:not([type="checkbox"]) {
   flex: 1;
 }
@@ -593,8 +592,7 @@ dialog textarea {
   width: 100%;
   height: 140px;
 }
-dialog input[type="file"],
-dialog a {
+dialog input[type="file"] {
   margin: 15px 0;
   display: block;
 }
@@ -609,10 +607,16 @@ dialog details {
   margin: auto;
 }
 .doc h3 {
-  margin-top: 30px;
+  margin: 30px 0 8px;
 }
 .doc > a {
   margin-top: 17px;
+}
+footer a:last-child {
+  margin-left: auto;
+}
+.doc a:not(.btn) {
+  color: var(--accent);
 }
 @media (max-width: 970px) {
   nav {

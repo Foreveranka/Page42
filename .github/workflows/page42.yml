@@ -33,15 +33,35 @@ jobs:
         run: |
           npm run --silent cli -- test --processor "$PROCESSOR" --offline \
             --output "$RUNNER_TEMP/page42.json" --markdown "$RUNNER_TEMP/page42.md"
-      - name: Summarize the payment check
+      - name: Compare broken and fixed processors on the same offline snapshot
+        id: comparison
+        if: ${{ !cancelled() && steps.gate.outcome != 'skipped' }}
+        run: node scripts/check-ci.mjs "$RUNNER_TEMP"
+      - name: Summarize the gate and both examples
         if: always() && steps.gate.outcome != 'skipped'
+        env:
+          GATE: ${{ steps.gate.outcome }}
+          COMPARISON: ${{ steps.comparison.outcome }}
         run: |
-          if [ -s "$RUNNER_TEMP/page42.md" ]; then
-            cat "$RUNNER_TEMP/page42.md" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo 'Page42 could not produce a verdict. Check the verification log.' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
+          incomplete=0
+          append_report() {
+            local base="$RUNNER_TEMP/$1"
+            printf '\n# %s\n\n' "$2"
+            if [ -s "$base.md" ]; then
+              cat "$base.md"
+            fi
+            if [ ! -s "$base.md" ] || [ ! -s "$base.json" ]; then
+              echo 'Incomplete report. Check the verification log.'
+              incomplete=1
+            fi
+          }
+          {
+            echo "Selected gate — $GATE · Example comparison — $COMPARISON"
+            append_report page42 'Selected processor gate'
+            append_report page42-broken 'Broken example (expect FAIL and 485 missing payments)'
+            append_report page42-fixed 'Fixed example (expect PASS)'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$incomplete"
       - name: Preserve public fixture reports on success or failure
         if: always() && steps.gate.outcome != 'skipped'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -50,11 +70,19 @@ jobs:
           path: |
             ${{ runner.temp }}/page42.json
             ${{ runner.temp }}/page42.md
+            ${{ runner.temp }}/page42-broken.json
+            ${{ runner.temp }}/page42-broken.md
+            ${{ runner.temp }}/page42-fixed.json
+            ${{ runner.temp }}/page42-fixed.md
           retention-days: 7
           if-no-files-found: error
       - run: npm run cli -- doctor
       - run: node --import tsx examples/run.mjs
       - run: npm run orbit
+      - run: npm run case37
+      - run: npm run wallet
       - run: npm run typecheck
+      - run: npm run lint
+      - run: node submission/check.mjs
       - run: npm test
       - run: npm run build

@@ -33,6 +33,7 @@ import { parseRecords } from '../src/import.ts'
 import type { Payment, Reference, Report, Issue } from '../src/types.ts'
 import { Art } from './Art.tsx'
 import './style.css'
+import { Replay } from './Replay.tsx'
 import { Live } from './Live.tsx'
 const identities = new WeakMap<object, number>()
 let nextId = 0
@@ -47,7 +48,7 @@ const amount = (s: string) => {
   const a = s.padStart(8, '0')
   return a.slice(0, -7) + ('.' + a.slice(-7)).replace(/0+$/, '').replace(/\.$/, '')
 }
-const nav = ['Playground', 'Live', 'Fixtures', 'Inspector', 'Docs', 'Methodology']
+const nav = ['Replay', 'Playground', 'Live', 'Fixtures', 'Inspector', 'Docs', 'Methodology']
 const path = () => location.hash.slice(1).split('/')[0] || 'Home'
 function save(name: string, value: unknown) {
   const a = document.createElement('a')
@@ -178,7 +179,7 @@ function Shell({ data }: { data: Data }) {
     if (location.hash.includes('/')) move()
     return () => window.removeEventListener('hashchange', move)
   }, [reference, actual])
-  const demo = scenarios.find((s) => s.id === chosen)!
+  const demo = scenarios.find((s) => s.id === chosen)
   function select(id: string) {
     choose(id)
     if (page !== 'Playground') location.hash = 'Playground'
@@ -217,6 +218,7 @@ function Shell({ data }: { data: Data }) {
         </div>
       </header>
       <main className="wrap">
+        {page === 'Replay' && <Replay />}
         {page === 'Live' && <Live />}
         {page === 'Home' && (
           <>
@@ -235,8 +237,8 @@ function Shell({ data }: { data: Data }) {
                   duplicates and incorrect recipients before you ship.
                 </p>
                 <div className="buttons">
-                  <a className="btn primary" href="#Playground">
-                    Run playground <ArrowRight />
+                  <a className="btn primary" href="#Replay">
+                    Try the demo <ArrowRight />
                   </a>
                   <a className="btn" href="#Live">
                     <ScanLine />
@@ -307,7 +309,7 @@ function Shell({ data }: { data: Data }) {
                 </button>
               </div>
               <div className="strip">
-                {custom ? 'Custom candidate · Only the pinned payment scope can pass.' : demo.description}{' '}
+                {custom ? 'Custom candidate · Only the pinned payment scope can pass.' : demo?.description}{' '}
                 <span>Testnet · 6217200 – 6217969 · Classic payment</span>
               </div>
               {fault && <p role="alert">{fault}</p>}
